@@ -4,7 +4,7 @@ Curva de los títulos del Tesoro que pagan TAMAR. Volver al [README](../README.m
 
 ## Qué papeles
 
-Bonos y letras TAMAR (TMF27, TML27, TMG27, TMF28, TMG28), los duales
+Bonos y letras TAMAR (TMF27, M30A7, M10Y7, TML27, TMG27, TMF28, TMG28), los duales
 CER / TAMAR (TXMJ8, TXMD8, TXMJ9, TXMD9, TXMJ0), el dual TAMAR / dólar
 linked (TMVE8) y el dual tasa fija / TAMAR (TTD26). El universo es dinámico:
 entra cualquier especie del Gobierno Nacional cuya ficha de BYMA nombre la
@@ -34,6 +34,8 @@ en el código). Todas dicen lo mismo de la tasa:
 | papel | norma | margen |
 |---|---|---|
 | TMF27 | RC 9/2026 | 6,50% (licitación 11/02/2026) |
+| M30A7 | RC 65/2026 | 2,50% (11/11/2026) |
+| M10Y7 | RC 69/2026 | 4,00% (26/11/2026) |
 | TML27 | RC 36/2026 | 5,40% (26/06/2026) |
 | TMG27 | RC 16/2026 | 6,00% (27/03/2026) |
 | TMF28 | RC 21/2026 | 6,50% (conversión 15/04/2026) |
