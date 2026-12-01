@@ -1,0 +1,170 @@
+{
+ "metodo": "encadenado sobre curvas ajustadas",
+ "tradeDate": "2026-11-18",
+ "settlementDate": "2026-11-19",
+ "fetchedAt": "2026-12-01T00:54:56.231Z",
+ "modelo": "logaritmico",
+ "curvas": {
+  "nominal": {
+   "modelo": "logaritmico",
+   "a": 0.1783454921305802,
+   "b": 0.022408104108959145,
+   "r2": 0.9183952208359099,
+   "n": 7,
+   "desde": 11,
+   "hasta": 223
+  },
+  "real": {
+   "modelo": "logaritmico",
+   "a": -0.14125824404063342,
+   "b": 0.031534564521246,
+   "r2": 0.5945056971083053,
+   "n": 6,
+   "desde": 71,
+   "hasta": 315
+  }
+ },
+ "cer": {
+  "liquidacion": {
+   "fecha": "2026-11-02",
+   "valor": 863.84800272562
+  },
+  "ultimoPublicado": {
+   "fecha": "2026-12-15",
+   "valor": 889.84858234182
+  }
+ },
+ "conocida": {
+  "acumulada": 0.030098558466492786,
+  "meses": [
+   {
+    "mes": "2026-09",
+    "ipcIndec": 0.0193361020320823,
+    "cer": 0.007924225505368643,
+    "parcial": true
+   },
+   {
+    "mes": "2026-10",
+    "ipcIndec": 0.0217179179269599,
+    "cer": 0.022000000000006015,
+    "parcial": false
+   }
+  ],
+  "segunLaCurva": null
+ },
+ "meses": [
+  {
+   "mes": "2026-11",
+   "ventana": {
+    "desde": "2026-12-15",
+    "hasta": "2027-01-15"
+   },
+   "fechaEvaluacion": "2027-02-01",
+   "dias": 74,
+   "nominal": 0.2747914308308362,
+   "real": -0.005531425655343869,
+   "beAcumulado": 0.05163513768180347,
+   "inflacionMensual": 0.020226096364721217,
+   "inflacionVentana": 0.02090729963487395,
+   "marcas": []
+  },
+  {
+   "mes": "2026-12",
+   "ventana": {
+    "desde": "2027-01-15",
+    "hasta": "2027-02-15"
+   },
+   "fechaEvaluacion": "2027-03-04",
+   "dias": 105,
+   "nominal": 0.28263192017587796,
+   "real": 0.0055023689007296095,
+   "beAcumulado": 0.0725370399740319,
+   "inflacionMensual": 0.019228348398077546,
+   "inflacionVentana": 0.01987562182289194,
+   "marcas": []
+  },
+  {
+   "mes": "2027-01",
+   "ventana": {
+    "desde": "2027-02-15",
+    "hasta": "2027-03-15"
+   },
+   "fechaEvaluacion": "2027-04-01",
+   "dias": 133,
+   "nominal": 0.28792894452493084,
+   "real": 0.01295678607469461,
+   "beAcumulado": 0.091454320861288,
+   "inflacionMensual": 0.018909569548750463,
+   "inflacionVentana": 0.017637881194027694,
+   "marcas": []
+  },
+  {
+   "mes": "2027-02",
+   "ventana": {
+    "desde": "2027-03-15",
+    "hasta": "2027-04-15"
+   },
+   "fechaEvaluacion": "2027-05-02",
+   "dias": 164,
+   "nominal": 0.29262382998705044,
+   "real": 0.019563822877325138,
+   "beAcumulado": 0.11251377217524539,
+   "inflacionMensual": 0.018666666157960043,
+   "inflacionVentana": 0.019294853583372098,
+   "marcas": []
+  },
+  {
+   "mes": "2027-03",
+   "ventana": {
+    "desde": "2027-04-15",
+    "hasta": "2027-05-15"
+   },
+   "fechaEvaluacion": "2027-06-01",
+   "dias": 194,
+   "nominal": 0.29638820619010114,
+   "real": 0.024861368965121283,
+   "beAcumulado": 0.1330546999316755,
+   "inflacionMensual": 0.018463526717756855,
+   "inflacionVentana": 0.018463526717756862,
+   "marcas": []
+  }
+ ],
+ "controles": [
+  {
+   "tasaFija": "S29E7",
+   "cer": "X29E7",
+   "vencimiento": "2027-01-29",
+   "cerHasta": "2027-01-15",
+   "beAcumuladoPar": 0.0495226308251757,
+   "beAcumuladoCurva": 0.05163513768180347,
+   "mensualPar": 0.01824272924924531,
+   "mensualCurva": 0.020226096364721217,
+   "seAparta": true
+  },
+  {
+   "tasaFija": "T30A7",
+   "cer": "TZXA7",
+   "vencimiento": "2027-04-30",
+   "cerHasta": "2027-04-16",
+   "beAcumuladoPar": 0.11378916420163417,
+   "beAcumuladoCurva": 0.113195710497243,
+   "mensualPar": 0.019393872170772878,
+   "mensualCurva": 0.01926028198066189,
+   "seAparta": false
+  },
+  {
+   "tasaFija": "T31Y7",
+   "cer": "TZXY7",
+   "vencimiento": "2027-05-31",
+   "cerHasta": "2027-05-14",
+   "beAcumuladoPar": 0.1402940216593602,
+   "beAcumuladoCurva": 0.1323670875854729,
+   "mensualPar": 0.020534318166257753,
+   "mensualCurva": 0.01911147508460419,
+   "seAparta": true
+  }
+ ],
+ "warnings": [
+  "La curva se aparta más de 0.10 puntos mensuales de S29E7/X29E7, T31Y7/TZXY7."
+ ]
+}

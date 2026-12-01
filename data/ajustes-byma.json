@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-07T19:52:01.957Z",
+ "generado": "2026-12-01T00:53:07.296Z",
  "ajustes": {
   "CUAP": [
    {
@@ -223,29 +223,36 @@
     "fecha": "2024-11-30",
     "ex": "2024-11-29",
     "monto": 13.2121,
-    "precioConDerecho": 869.391,
-    "factor": 1.01519698
+    "precioConDerecho": 883.6118,
+    "factor": 1.0149524
    },
    {
     "fecha": "2025-05-30",
     "ex": "2025-05-29",
     "monto": 15.4999,
-    "precioConDerecho": 960.2573,
-    "factor": 1.01614144
+    "precioConDerecho": 960.2164,
+    "factor": 1.01614212
    },
    {
     "fecha": "2025-11-30",
     "ex": "2025-11-28",
     "monto": 17.3815,
-    "precioConDerecho": 1154.0283,
-    "factor": 1.0150616
+    "precioConDerecho": 1153.9785,
+    "factor": 1.01506225
    },
    {
     "fecha": "2026-05-30",
     "ex": "2026-05-29",
     "monto": 20.5406,
-    "precioConDerecho": 1404.494,
-    "factor": 1.01462494
+    "precioConDerecho": 1404.4322,
+    "factor": 1.01462558
+   },
+   {
+    "fecha": "2026-11-30",
+    "ex": "2026-11-27",
+    "monto": 23.1715,
+    "precioConDerecho": 1416.765,
+    "factor": 1.01635524
    }
   ]
  }

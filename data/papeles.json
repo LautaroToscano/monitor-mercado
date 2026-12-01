@@ -12,7 +12,7 @@
  "D15E7": {
   "descripcion": "D15E7  (LETE VINC U$S VTO 15/01/27)",
   "desde": "2026-08-05",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "D16E6": {
   "descripcion": "D16E6  (LETE VINC U$S VTO 16/01/26)",
@@ -29,6 +29,11 @@
   "desde": "2025-10-01",
   "hasta": "2025-11-27"
  },
+ "D29E7": {
+  "descripcion": "D29E7  (LETE VINC U$S VTO 29/01/27)",
+  "desde": "2026-11-20",
+  "hasta": "2026-12-01"
+ },
  "D30A6": {
   "descripcion": "D30A6  (LETE VINC U$S VTO 30/04/26)",
   "desde": "2025-12-01",
@@ -42,7 +47,7 @@
  "D30N6": {
   "descripcion": "D30N6  (LETE VINC U$S VTO 30/11/26)",
   "desde": "2026-09-21",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-26"
  },
  "D30O6": {
   "descripcion": "D30O6  (LETE VINC U$S VTO 30/10/26)",
@@ -67,7 +72,7 @@
  "D31M7": {
   "descripcion": "D31M7  (LETE VINC U$S VTO 31/03/27)",
   "desde": "2026-05-29",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-27"
  },
  "D31O5": {
   "descripcion": "D31O5  (LETE VINC U$S VTO 31/10/25)",
@@ -77,7 +82,7 @@
  "DICP": {
   "descripcion": "DICP  (BONOS DISCOUNT PESOS 2033)",
   "desde": "2024-09-09",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-25"
  },
  "DIP0": {
   "descripcion": "BONOS DE LA REPUBLICA ARGENTINA DISCOUNT EN PESOS REGIDOS POR LA LEY ARGENTINA (AJUSTABLES POR CER)",
@@ -88,6 +93,11 @@
   "descripcion": "M10N5  (LETRA TAMAR TEM 10/11/2025)",
   "desde": "2025-08-18",
   "hasta": "2025-11-07"
+ },
+ "M10Y7": {
+  "descripcion": "M10Y7  (LETRA TAMAR TEM 10/05/2027)",
+  "desde": "2026-11-30",
+  "hasta": "2026-12-01"
  },
  "M15D5": {
   "descripcion": "M15D5  (LETRA TAMAR TEM 15/12/2025)",
@@ -114,6 +124,11 @@
   "desde": "2025-12-01",
   "hasta": "2026-04-27"
  },
+ "M30A7": {
+  "descripcion": "M30A7  (LETRA TAMAR TEM 30/04/2027)",
+  "desde": "2026-11-13",
+  "hasta": "2026-12-01"
+ },
  "M31G6": {
   "descripcion": "M31G6  (LETRA TAMAR TEM 31/08/2026)",
   "desde": "2025-11-10",
@@ -132,7 +147,7 @@
  "PARP": {
   "descripcion": "PARP  (BONOS PAR EN PESOS 2038)",
   "desde": "2024-09-11",
-  "hasta": "2026-10-21"
+  "hasta": "2026-11-25"
  },
  "S10L5": {
   "descripcion": "S10L5  (LECAP $ 2,58% 10/07/25)",
@@ -167,7 +182,7 @@
  "S13N6": {
   "descripcion": "S13N6  (LECAP $ 13/11/26)",
   "desde": "2026-06-30",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-12"
  },
  "S13S4": {
   "descripcion": "S13S4  (LECAP $ 4,25% 13/09/24)",
@@ -219,6 +234,16 @@
   "desde": "2025-08-28",
   "hasta": "2026-01-14"
  },
+ "S16F7": {
+  "descripcion": "S16F7  (LECAP $ 16/02/27)",
+  "desde": "2026-11-30",
+  "hasta": "2026-12-01"
+ },
+ "S16L7": {
+  "descripcion": "S16L7  (LECAP $ 16/07/27)",
+  "desde": "2026-11-30",
+  "hasta": "2026-12-01"
+ },
  "S16M6": {
   "descripcion": "S16M6  (LECAP $ 2,99% 16/03/26)",
   "desde": "2026-01-30",
@@ -257,7 +282,7 @@
  "S26F7": {
   "descripcion": "S26F7  (LECAP $ 26/02/27)",
   "desde": "2026-10-30",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "S27F6": {
   "descripcion": "S27F6  (LECAP $ 3,95% 27/02/26)",
@@ -282,7 +307,7 @@
  "S29E7": {
   "descripcion": "S29E7  (LECAP $ 29/01/27)",
   "desde": "2026-08-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "S29G5": {
   "descripcion": "S29G5  (LECAP $ 3,88% 29/08/25)",
@@ -312,7 +337,7 @@
  "S30N6": {
   "descripcion": "S30N6  (LECAP $ 2,30% 30/11/26)",
   "desde": "2025-12-17",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-27"
  },
  "S30O6": {
   "descripcion": "S30O6  (LECAP $ 2,55% 30/10/26)",
@@ -377,7 +402,7 @@
  "SFD34": {
   "descripcion": "SFD34  (TIT PUBLICOS U$D 2034 STA FE)",
   "desde": "2025-12-11",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-26"
  },
  "SFN27": {
   "descripcion": "SFN27  (BONO INFRA VIAL PROV. SANTA FE)",
@@ -387,7 +412,7 @@
  "SJO35": {
   "descripcion": "SJO35  (TIT.DEUDA PROV.SAN JUAN 2035)",
   "desde": "2026-10-01",
-  "hasta": "2026-10-28"
+  "hasta": "2026-11-26"
  },
  "T13F6": {
   "descripcion": "T13F6  (BONCAP $ 2,60% 13/02/26)",
@@ -402,7 +427,7 @@
  "T15E7": {
   "descripcion": "T15E7  (BONCAP $ 2,05% 15/01/27)",
   "desde": "2025-01-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "T17O5": {
   "descripcion": "T17O5  (BONCAP $ 3,90% 17/10/25)",
@@ -417,7 +442,7 @@
  "T30A7": {
   "descripcion": "T30A7  (BONCAP $ 2,55% 30/04/27)",
   "desde": "2025-10-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "T30E6": {
   "descripcion": "T30E6  (BONCAP $ 2,65% 30/01/26)",
@@ -432,12 +457,12 @@
  "T30J7": {
   "descripcion": "T30J7  (BONCAP $ 2,58% 30/06/27)",
   "desde": "2026-01-16",
-  "hasta": "2026-11-03"
+  "hasta": "2026-12-01"
  },
  "T31Y7": {
   "descripcion": "T31Y7  (BONCAP $ 2,4 % 31/05/27)",
   "desde": "2025-12-15",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "T4X4": {
   "descripcion": "T4X4P  (BONOS TESORO CER+4,0% 14/10/24)",
@@ -472,37 +497,37 @@
  "TMF27": {
   "descripcion": "TMF27  (LETRA TAMAR TEM 26/02/2027)",
   "desde": "2026-02-13",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TMF28": {
   "descripcion": "TMF28  (BONO TAMAR 25/02/2028)",
   "desde": "2026-07-13",
-  "hasta": "2026-10-21"
+  "hasta": "2026-12-01"
  },
  "TMG27": {
   "descripcion": "TMG27  (BONO TAMAR 31/07/2027)",
   "desde": "2026-04-21",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TMG28": {
   "descripcion": "TMG28  (BONO TAMAR 31/08/2028)",
   "desde": "2026-04-30",
-  "hasta": "2026-11-04"
+  "hasta": "2026-12-01"
  },
  "TML27": {
   "descripcion": "TML27  (BONO TAMAR 30/07/2027)",
   "desde": "2026-06-30",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TMVE8": {
   "descripcion": "TMVE8  (BONO DUAL DOL/TAMAR 31/01/28)",
   "desde": "2026-07-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TTD26": {
   "descripcion": "TTD26  (BONTE NAL TASA DUAL 15/12/2026)",
   "desde": "2025-01-29",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TTJ26": {
   "descripcion": "TTJ26  (BONTE NAL TASA DUAL 30/6/2026)",
@@ -527,7 +552,7 @@
  "TX28": {
   "descripcion": "TX28  (BONOS TESORO CER 2,25% CANJE L)",
   "desde": "2024-09-10",
-  "hasta": "2026-11-02"
+  "hasta": "2026-12-01"
  },
  "TX31": {
   "descripcion": "BONOS DEL TESORO NACIONAL EN PESOS AJUSTADO POR CER 2,50% VENCIMIENTO 30 DE NOVIEMBRE DE 2031",
@@ -537,27 +562,27 @@
  "TXMD8": {
   "descripcion": "TXMD8  (BONO DUAL CER/TAMAR 15/12/28)",
   "desde": "2026-06-12",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-24"
  },
  "TXMD9": {
   "descripcion": "TXMD9  (BONO DUAL CER/TAMAR 14/12/29)",
   "desde": "2026-06-12",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TXMJ0": {
   "descripcion": "TXMJ0  (BONO DUAL CER/TAMAR 28/06/30)",
   "desde": "2026-06-12",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TXMJ8": {
   "descripcion": "TXMJ8  (BONO DUAL CER/TAMAR 30/06/28)",
   "desde": "2026-05-15",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TXMJ9": {
   "descripcion": "TXMJ9  (BONO DUAL CER/TAMAR 29/06/29)",
   "desde": "2026-04-30",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZV25": {
   "descripcion": "TZV25  (BONTE VINC DOLAR CERO CUPON)",
@@ -572,12 +597,12 @@
  "TZV27": {
   "descripcion": "TZV27  (BONTE VINC DOLAR CERO CUPON 27)",
   "desde": "2026-02-27",
-  "hasta": "2026-11-04"
+  "hasta": "2026-12-01"
  },
  "TZV28": {
   "descripcion": "TZV28  (BONTE VINC DOLAR CERO CUPON 28)",
   "desde": "2026-03-31",
-  "hasta": "2026-11-04"
+  "hasta": "2026-12-01"
  },
  "TZVD5": {
   "descripcion": "TZVD5  (BONTE VINC DOLAR CERO CUPON)",
@@ -587,7 +612,7 @@
  "TZVD8": {
   "descripcion": "TZVD8  (BONTE VINC DOLAR CERO CUPON 28)",
   "desde": "2026-06-16",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZX25": {
   "descripcion": "TZX25  (BONCER $ CUPON CERO 30/06/2025)",
@@ -602,17 +627,17 @@
  "TZX27": {
   "descripcion": "TZX27  (BONCER $ CUPON CERO 30/06/2027)",
   "desde": "2024-09-11",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-25"
  },
  "TZX28": {
   "descripcion": "TZX28  (BONCER $ CUPON CERO 30/06/2028)",
   "desde": "2024-09-12",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXA7": {
   "descripcion": "TZXA7  (BONCER $ CUPON CERO 30/04/2027)",
   "desde": "2025-12-04",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXD5": {
   "descripcion": "TZXD5  (BONCER $ CUPON CERO 15/12/2025)",
@@ -622,17 +647,17 @@
  "TZXD6": {
   "descripcion": "TZXD6  (BONCER $ CUPON CERO 15/12/2026)",
   "desde": "2024-09-09",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXD7": {
   "descripcion": "TZXD7  (BONCER $ CUPON CERO 15/12/2027)",
   "desde": "2024-09-09",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXD8": {
   "descripcion": "TZXD8  (BONCER $ CUPON CERO 15/12/2028)",
   "desde": "2026-06-30",
-  "hasta": "2026-11-04"
+  "hasta": "2026-11-27"
  },
  "TZXM5": {
   "descripcion": "TZXM5  (BONCER $ CUPON CERO 31/03/2025)",
@@ -647,17 +672,17 @@
  "TZXM7": {
   "descripcion": "TZXM7  (BONCER $ CUPON CERO 31/03/2027)",
   "desde": "2024-10-02",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXM8": {
   "descripcion": "TZXM8  (BONCER $ CUPON CERO 31/03/2028)",
   "desde": "2026-04-10",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXM9": {
   "descripcion": "TZXM9  (BONCER $ CUPON CERO 28/03/2029)",
   "desde": "2026-04-16",
-  "hasta": "2026-10-13"
+  "hasta": "2026-12-01"
  },
  "TZXO5": {
   "descripcion": "TZXO5  (BONCER $ CUPON CERO 31/10/2025)",
@@ -672,17 +697,17 @@
  "TZXO7": {
   "descripcion": "TZXO7  (BONCER $ CUPON CERO 29/10/2027)",
   "desde": "2026-06-30",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXS7": {
   "descripcion": "TZXS7  (BONCER $ CUPON CERO 30/09/2027)",
   "desde": "2026-03-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXS8": {
   "descripcion": "TZXS8  (BONCER $ CUPON CERO 29/09/2028)",
   "desde": "2026-03-31",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "TZXY5": {
   "descripcion": "TZXY5  (BONCER $ CUPON CERO 30/05/2025)",
@@ -692,7 +717,7 @@
  "TZXY7": {
   "descripcion": "TZXY7  (BONCER $ CUPON CERO 31/05/2027)",
   "desde": "2026-04-13",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "X15Y6": {
   "descripcion": "X15Y6  (LECER $ 15/05/2026)",
@@ -702,7 +727,7 @@
  "X29E7": {
   "descripcion": "X29E7  (LECER $ 29/01/2027)",
   "desde": "2026-08-14",
-  "hasta": "2026-11-05"
+  "hasta": "2026-12-01"
  },
  "X29Y6": {
   "descripcion": "X29Y6  (LECER $ 29/05/2026)",
@@ -712,7 +737,7 @@
  "X30N6": {
   "descripcion": "X30N6  (LECER $ 30/11/2026)",
   "desde": "2025-12-15",
-  "hasta": "2026-11-05"
+  "hasta": "2026-11-27"
  },
  "X30S6": {
   "descripcion": "X30S6  (LECER $ 30/09/2026)",
