@@ -178,8 +178,24 @@ que la emisión caiga a los pocos días de la licitación; si algo no cierra,
 no hay ficha. La clasifican las mismas reglas que a una de BYMA, y la TEM de
 una LECAP sale aparte de la licitación con su control contra la TIREA. Con
 las letras del 30/11/2026, esto reproduce dato por dato lo que se había
-cargado a mano. Lo que necesita su norma (el margen y la regla de una
-TAMAR, el tipo de cambio de un dólar linked) sigue avisando como antes.
+cargado a mano.
+
+**Condiciones de una TAMAR o un dólar linked nuevo.** Tampoco se cargan a
+mano. El llamado escribe en la tabla de cada instrumento lo mismo que
+después repite la resolución conjunta: para un dólar linked, qué A3500
+paga ("…tercer día hábil previo a la fecha de pago") y con cuál se
+suscribe; para una LETAMAR, la definición de la TAMAR (promedio desde diez
+hábiles antes de la emisión hasta diez antes del vencimiento, 30/360,
+capitalizable mensualmente). El margen sale de la columna "Margen de corte"
+del resultado. `npm run refresh:condiciones` lo lee
+(`src/lib/universes/condiciones-licitacion.ts`) y lo guarda en
+`src/lib/reference/condiciones-licitacion.json`; lo corre `guardar-cierre`
+dos veces por día hábil, así que una letra licitada el jueves se emite el
+lunes con sus condiciones ya cargadas. No se supone nada: si el texto dice
+otra cosa, o es un dual, no hay condiciones automáticas y el papel avisa
+como antes. Lo cargado a mano desde la norma manda. Probado con M30A7,
+M10Y7, D12M7 y D29E7: las condiciones leídas son idénticas a las cargadas
+desde el Boletín Oficial, y la TIR y el tipo de cambio inicial salen iguales.
 
 Un ticker que no tiene ficha y tampoco es una emisión reciente no genera
 aviso: no se sabe ni de qué curva es. Lo que sí se controla es lo

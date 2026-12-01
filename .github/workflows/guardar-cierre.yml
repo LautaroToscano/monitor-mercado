@@ -48,6 +48,15 @@ jobs:
         continue-on-error: true
         run: npm run refresh:calendario
 
+      # Las condiciones de las TAMAR y los dólar linked recién licitados,
+      # leídas del llamado y el resultado de Finanzas
+      # (src/lib/reference/condiciones-licitacion.json). Una letra licitada
+      # el jueves se emite el lunes con ellas ya cargadas. Si Finanzas no
+      # responde, queda lo que había.
+      - name: Condiciones de las licitaciones
+        continue-on-error: true
+        run: npm run refresh:condiciones
+
       # Una curva que no se pudo guardar no hace fallar el job: sería un
       # mail de GitHub. Si la foto no aparece, lo anota el vigilante como
       # mantenimiento (BYMA guarda dos años de cierres: se puede rehacer).
@@ -71,6 +80,11 @@ jobs:
             git commit -m "Calendario de BYMA actualizado" -m "$(git diff --cached -U0 -- "$cal" | grep -E '^[+-] ' | grep -v generatedAt)"
           else
             git checkout -- "$cal" 2>/dev/null || true
+          fi
+          cond=src/lib/reference/condiciones-licitacion.json
+          if [ -n "$(git status --porcelain -- "$cond")" ]; then
+            git add "$cond"
+            git commit -m "Condiciones de las licitaciones" -m "Leidas del llamado y el resultado de Finanzas (npm run refresh:condiciones):" -m "$(git diff --cached -U0 -- "$cond" | grep -E '^\+    "[A-Z0-9]+": \{' | grep -oE '[A-Z0-9]{4,6}' | paste -sd ' ' -)"
           fi
           if [ -z "$(git status --porcelain -- public/historico)" ]; then
             echo "Sin fotos nuevas."

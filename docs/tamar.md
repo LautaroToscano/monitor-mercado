@@ -8,9 +8,12 @@ Bonos y letras TAMAR (TMF27, M30A7, M10Y7, TML27, TMG27, TMF28, TMG28), los dual
 CER / TAMAR (TXMJ8, TXMD8, TXMJ9, TXMD9, TXMJ0), el dual TAMAR / dólar
 linked (TMVE8) y el dual tasa fija / TAMAR (TTD26). El universo es dinámico:
 entra cualquier especie del Gobierno Nacional cuya ficha de BYMA nombre la
-TAMAR, pero sólo si sus condiciones están cargadas en
-`src/lib/universes/tamar-condiciones.ts`. El margen no está en la ficha y no
-se asume: un TAMAR nuevo sin condiciones queda en `warnings` para cargarlo.
+TAMAR, pero sólo si tiene sus condiciones: las cargadas desde la norma en
+`src/lib/universes/tamar-condiciones.ts` o, para una LETAMAR nueva, las
+leídas del llamado y el resultado de su licitación (ver `datos.md`,
+«Condiciones de una TAMAR o un dólar linked nuevo»). El margen no está en la
+ficha y no se asume: un TAMAR nuevo sin condiciones, como un dual, queda en
+`warnings` para cargarlo.
 Precios de los mismos dos paneles de BYMA que las otras curvas. El universo
 se confirmó el 13/10/2026 contra la ficha de BYMA y el detalle diario de A3.
 

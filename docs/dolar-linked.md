@@ -30,8 +30,10 @@ dicen lo mismo:
 
 El dual llama a la primera "tipo de cambio inicial" y la usa además para su
 pata TAMAR. La ficha de BYMA sólo escribe la regla en TZV27; por eso la
-regla vive en código y no se asume para un papel nuevo: entra a la curva,
-pero sin fecha de fijación y con un aviso en `warnings`.
+regla vive en código y no se asume. Un papel nuevo la toma del llamado de su
+licitación, que la escribe en la tabla del instrumento (ver `datos.md`,
+«Condiciones de una TAMAR o un dólar linked nuevo»); si no, entra a la
+curva, pero sin fecha de fijación y con un aviso en `warnings`.
 
 D10Y7: la norma dice emisión 17/07/2026 y la ficha 16/07/2026. Manda la
 norma; no cambia la TIR.

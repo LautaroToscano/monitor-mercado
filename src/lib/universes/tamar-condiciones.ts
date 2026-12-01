@@ -1,5 +1,6 @@
 import type { IsoDate } from '../conventions';
 import type { TamarDetalle } from '../types';
+import deLicitacion from '../reference/condiciones-licitacion.json' with { type: 'json' };
 
 /**
  * Condiciones de emisión de los títulos a tasa TAMAR, verificadas en el
@@ -16,8 +17,12 @@ import type { TamarDetalle } from '../types';
  * Lo que cambia entre papeles es el margen y, en los duales, la otra pata.
  * La ficha de BYMA casi nunca trae el margen, y dos fechas suyas están mal
  * (TMF28 dice vencimiento 15/02/2028; TMG27, emisión 31/03/2026): mandan la
- * norma y el resultado de la licitación. Un TAMAR nuevo que no esté acá no
- * se incorpora: queda en los avisos para cargarlo.
+ * norma y el resultado de la licitación.
+ *
+ * Una LETAMAR nueva entra sola con lo que dice el llamado de su licitación,
+ * si dice lo mismo que estas normas (`condiciones-licitacion.ts`). Un TAMAR
+ * nuevo que no esté acá ni ahí, como un dual, no se incorpora: queda en los
+ * avisos para cargarlo.
  */
 export interface CondicionesTamar {
   tipo: TamarDetalle['tipo'];
@@ -55,7 +60,8 @@ const CANJE_2025 = {
 
 const DUAL_CER = { tipo: 'dual-cer', margen: 0.03, fuenteMargen: 'norma: TAMAR TEM más 3%' } as const;
 
-export const CONDICIONES_TAMAR: Readonly<Record<string, CondicionesTamar>> = {
+/** Las cargadas a mano desde la norma. */
+export const CONDICIONES_TAMAR_DE_LA_NORMA: Readonly<Record<string, CondicionesTamar>> = {
   // ── vencidos: entran sólo a la historia ──────────────────────────────
   M31L5: {
     tipo: 'tamar',
@@ -259,4 +265,14 @@ export const CONDICIONES_TAMAR: Readonly<Record<string, CondicionesTamar>> = {
     fuenteMargen: 'norma: la pata TAMAR no lleva margen',
     licitacion: '2026-07-29',
   },
+};
+
+/**
+ * Todas: las de la norma y las leídas en el llamado de su licitación
+ * (`condiciones-licitacion.ts`, las escribe `npm run refresh:condiciones`).
+ * Si un papel está en las dos, manda la norma.
+ */
+export const CONDICIONES_TAMAR: Readonly<Record<string, CondicionesTamar>> = {
+  ...(deLicitacion.tamar as Record<string, CondicionesTamar>),
+  ...CONDICIONES_TAMAR_DE_LA_NORMA,
 };

@@ -101,19 +101,19 @@ function sinEtiquetas(html: string): string {
     .trim();
 }
 
+/** Las tablas del documento, cada una como sus filas ya sin marcado. */
+function tablas(html: string): string[][][] {
+  const limpio = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  return (limpio.match(/<table[\s\S]*?<\/table>/gi) ?? []).map((tabla) =>
+    (tabla.match(/<tr[\s\S]*?<\/tr>/gi) ?? [])
+      .map((fila) => [...fila.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => sinEtiquetas(c[1])))
+      .filter((celdas) => celdas.length > 0),
+  );
+}
+
 /** Filas de todas las tablas del documento, ya sin marcado. */
 function filas(html: string): string[][] {
-  const limpio = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ');
-  const salida: string[][] = [];
-  for (const tabla of limpio.match(/<table[\s\S]*?<\/table>/gi) ?? []) {
-    for (const fila of tabla.match(/<tr[\s\S]*?<\/tr>/gi) ?? []) {
-      const celdas = [...fila.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) =>
-        sinEtiquetas(c[1]),
-      );
-      if (celdas.length > 0) salida.push(celdas);
-    }
-  }
-  return salida;
+  return tablas(html).flat();
 }
 
 /**
@@ -261,6 +261,18 @@ export interface EmisionNueva {
   emision: string | null;
   /** Día del resultado de la licitación. */
   licitacion: string;
+  /** URL del resultado. */
+  fuenteResultado: string;
+  /** Margen de corte sobre TAMAR, si el resultado lo trae (0,04 = 4,00%). */
+  margen: number | null;
+  /** Llamado de la licitación, si se encontró: dirección, fecha y la tabla del instrumento. */
+  llamado: { url: string; fecha: string; detalle: string[][] } | null;
+}
+
+/** Una página de Finanzas ya traída. */
+export interface Pagina {
+  url: string;
+  html: string;
 }
 
 /** Resultados y llamados que se abren: los de las últimas dos o tres licitaciones. */
@@ -301,19 +313,27 @@ export function tickerCoincideConVencimiento(symbol: string, vencimiento: string
   return m[1] === dia && LETRA_MES[Number(mes) - 1] === m[2] && anio.endsWith(m[3]);
 }
 
-type NuevaEnResultado = Omit<EmisionNueva, 'emision' | 'licitacion'>;
+type NuevaEnResultado = Pick<EmisionNueva, 'symbol' | 'denominacion' | 'vencimiento' | 'margen'>;
 
-/** Las filas "(TICKER - nueva)" de una página de resultados. */
+/**
+ * Las filas "(TICKER - nueva)" de una página de resultados. El margen de una
+ * TAMAR sale de la columna cuyo encabezado dice "Margen", no de una posición
+ * fija.
+ */
 export function nuevasEnResultado(html: string): NuevaEnResultado[] {
   const salida: NuevaEnResultado[] = [];
-  for (const celdas of filas(html)) {
-    const m = /\(\s*(?:([A-Z0-9]{4,6})\s*[-–—]\s*)?nueva\s*\)/i.exec(celdas[0] ?? '');
-    if (!m) continue;
-    const denominacion = celdas[0].slice(0, m.index).replace(/[\s;.,]+$/, '').trim().toUpperCase();
-    const vencimiento = vencimientoDeLaDenominacion(denominacion);
-    const symbol = m[1]?.toUpperCase() ?? null;
-    if (!vencimiento || (symbol && !tickerCoincideConVencimiento(symbol, vencimiento))) continue;
-    if (!salida.some((s) => s.denominacion === denominacion)) salida.push({ symbol, denominacion, vencimiento });
+  for (const tabla of tablas(html)) {
+    const columnaMargen = tabla.find((f) => f.some((c) => /^margen/i.test(c)))?.findIndex((c) => /^margen/i.test(c)) ?? -1;
+    for (const celdas of tabla) {
+      const m = /\(\s*(?:([A-Z0-9]{4,6})\s*[-–—]\s*)?nueva\s*\)/i.exec(celdas[0] ?? '');
+      if (!m) continue;
+      const denominacion = celdas[0].slice(0, m.index).replace(/[\s;.,]+$/, '').trim().toUpperCase();
+      const vencimiento = vencimientoDeLaDenominacion(denominacion);
+      const symbol = m[1]?.toUpperCase() ?? null;
+      if (!vencimiento || (symbol && !tickerCoincideConVencimiento(symbol, vencimiento))) continue;
+      const margen = columnaMargen > 0 ? porcentaje(celdas[columnaMargen] ?? '') : null;
+      if (!salida.some((s) => s.denominacion === denominacion)) salida.push({ symbol, denominacion, vencimiento, margen });
+    }
   }
   return salida;
 }
@@ -336,22 +356,28 @@ function normalizar(texto: string): string {
 export function leerLlamado(html: string): {
   texto: string;
   emisionPorVencimiento: Map<string, string>;
+  /** La tabla de condiciones de cada instrumento, por vencimiento. */
+  detallePorVencimiento: Map<string, string[][]>;
   liquidacion: string | null;
 } {
   const emisionPorVencimiento = new Map<string, string>();
+  const detallePorVencimiento = new Map<string, string[][]>();
   let liquidacion: string | null = null;
-  let emision: string | null = null;
-  for (const [rotulo = '', valor = ''] of filas(html)) {
-    if (/^fecha de emisi[oó]n$/i.test(rotulo)) emision = fechaEscrita(valor);
-    else if (/^fecha de vencimiento$/i.test(rotulo)) {
-      const vencimiento = fechaEscrita(valor);
-      if (emision && vencimiento) emisionPorVencimiento.set(vencimiento, emision);
-      emision = null;
-    } else if (/^fecha de liquidaci[oó]n$/i.test(rotulo)) liquidacion ??= fechaEscrita(valor);
+  for (const tabla of tablas(html)) {
+    let emision: string | null = null;
+    for (const [rotulo = '', valor = ''] of tabla) {
+      if (/^fecha de emisi[oó]n$/i.test(rotulo)) emision = fechaEscrita(valor);
+      else if (/^fecha de vencimiento$/i.test(rotulo)) {
+        const vencimiento = fechaEscrita(valor);
+        if (vencimiento && !detallePorVencimiento.has(vencimiento)) detallePorVencimiento.set(vencimiento, tabla);
+        if (emision && vencimiento) emisionPorVencimiento.set(vencimiento, emision);
+        emision = null;
+      } else if (/^fecha de liquidaci[oó]n$/i.test(rotulo)) liquidacion ??= fechaEscrita(valor);
+    }
   }
   const texto = sinEtiquetas(sinCodigo(html));
   liquidacion ??= fechaEscrita(/liquidaci[oó]n de todas las ofertas[^.]*/i.exec(texto)?.[0] ?? '');
-  return { texto: normalizar(texto), emisionPorVencimiento, liquidacion };
+  return { texto: normalizar(texto), emisionPorVencimiento, detallePorVencimiento, liquidacion };
 }
 
 /** Días corridos entre dos fechas ISO. */
@@ -364,13 +390,13 @@ function diasEntre(desde: string, hasta: string): number {
  * páginas guardadas: recibe el HTML de los resultados y de los llamados, los
  * dos del más nuevo al más viejo.
  */
-export function cruzarEmisiones(paginasResultado: readonly string[], paginasLlamado: readonly string[]): EmisionNueva[] {
+export function cruzarEmisiones(paginasResultado: readonly Pagina[], paginasLlamado: readonly Pagina[]): EmisionNueva[] {
   const llamados = paginasLlamado
-    .filter(Boolean)
-    .map((html) => ({ fecha: fechaDePublicacion(html), ...leerLlamado(html) }));
+    .filter((p) => p.html)
+    .map((p) => ({ url: p.url, fecha: fechaDePublicacion(p.html), ...leerLlamado(p.html) }));
 
   const salida: EmisionNueva[] = [];
-  for (const html of paginasResultado) {
+  for (const { url, html } of paginasResultado) {
     const licitacion = html ? fechaDePublicacion(html) : null;
     if (!licitacion) continue;
     for (const nueva of nuevasEnResultado(html)) {
@@ -388,7 +414,15 @@ export function cruzarEmisiones(paginasResultado: readonly string[], paginasLlam
         const dias = diasEntre(licitacion, emision);
         if (dias < 0 || dias > 10) emision = null;
       }
-      salida.push({ ...nueva, emision, licitacion });
+      salida.push({
+        ...nueva,
+        emision,
+        licitacion,
+        fuenteResultado: url,
+        llamado: llamado?.fecha
+          ? { url: llamado.url, fecha: llamado.fecha, detalle: llamado.detallePorVencimiento.get(nueva.vencimiento) ?? [] }
+          : null,
+      });
     }
   }
   return salida;
@@ -412,7 +446,10 @@ async function buscarEmisionesNuevas(): Promise<EmisionNueva[]> {
   const llamados = slugs
     .filter((s) => s.includes('/llamado') || s.startsWith('/noticias/conversion-de-'))
     .slice(0, MAX_PAGINAS_EMISIONES);
-  const traer = (s: string) => traerHtml(`${BASE}${s}`).catch(() => '');
+  const traer = async (s: string): Promise<Pagina> => ({
+    url: `${BASE}${s}`,
+    html: await traerHtml(`${BASE}${s}`).catch(() => ''),
+  });
   const [r, l] = await Promise.all([Promise.all(resultados.map(traer)), Promise.all(llamados.map(traer))]);
   return cruzarEmisiones(r, l);
 }

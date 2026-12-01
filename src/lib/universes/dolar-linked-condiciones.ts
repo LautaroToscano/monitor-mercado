@@ -1,5 +1,6 @@
 import type { IsoDate } from '../conventions';
 import { ORIGEN_DOLAR_LINKED } from './vencidos';
+import deLicitacion from '../reference/condiciones-licitacion.json' with { type: 'json' };
 
 /**
  * Condiciones de emisión de los títulos dólar linked, verificadas en el
@@ -7,9 +8,11 @@ import { ORIGEN_DOLAR_LINKED } from './vencidos';
  *
  * La ficha de BYMA trae las fechas pero casi nunca la regla del tipo de
  * cambio: de los nueve vigentes al 07/10/2026 sólo la de TZV27 la escribe.
- * La regla decide qué A3500 paga cada título, y no se asume: un dólar linked
- * nuevo que no esté acá entra a la curva (su TIR no depende de la regla) pero
- * sale sin fecha de fijación y con un aviso para cargarla.
+ * La regla decide qué A3500 paga cada título, y no se asume. Un dólar linked
+ * nuevo la toma del llamado de su licitación, que la escribe
+ * (`condiciones-licitacion.ts`); si tampoco está ahí, entra a la curva (su TIR
+ * no depende de la regla) pero sale sin fecha de fijación y con un aviso para
+ * cargarla.
  *
  * En los nueve la norma dice lo mismo:
  *  - suscripción: A3500 del día hábil previo a la licitación (T-1);
@@ -178,7 +181,18 @@ const VENCIDOS = Object.fromEntries(
     ]),
 );
 
-export const CONDICIONES_DOLAR_LINKED: Readonly<Record<string, CondicionesDolarLinked>> = {
+/** Las cargadas a mano desde la norma. */
+export const CONDICIONES_DOLAR_LINKED_DE_LA_NORMA: Readonly<Record<string, CondicionesDolarLinked>> = {
   ...VENCIDOS,
   ...VIGENTES,
+};
+
+/**
+ * Todas: las de la norma y las leídas en el llamado de su licitación
+ * (`condiciones-licitacion.ts`, las escribe `npm run refresh:condiciones`).
+ * Si un papel está en las dos, manda la norma.
+ */
+export const CONDICIONES_DOLAR_LINKED: Readonly<Record<string, CondicionesDolarLinked>> = {
+  ...(deLicitacion.dolarLinked as Record<string, CondicionesDolarLinked>),
+  ...CONDICIONES_DOLAR_LINKED_DE_LA_NORMA,
 };
