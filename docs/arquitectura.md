@@ -162,7 +162,8 @@ curva TAMAR salió con un papel). En vez de un arreglo por caso, tres capas:
   GitHub).
 - **Mantenimiento**: el vigilante junta lo que pide una acción pero no
   rompe la pantalla (un título que no se pudo incorporar o sin sus
-  condiciones, la TAMAR que dejó de publicarse, los feriados del año que
+  condiciones, una emisión nueva de las últimas licitaciones que no está en
+  su curva, la TAMAR que dejó de publicarse, los feriados del año que
   viene desde octubre, una foto diaria que falta) en su sección del issue
   de estado. Nunca manda mail: se lee al empezar cada chat. Un error
   pasajero de la fuente (una ficha que no respondió a tiempo) no cuenta, y

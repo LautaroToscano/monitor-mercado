@@ -1,5 +1,6 @@
 import { estaCacheado, memo } from '../cache';
 import { fetchFicha, type BymaFicha } from '../sources/byma';
+import { fichaDeLicitacion } from '../sources/finanzas';
 import type { Clasificacion } from './tasa-fija-clasificador';
 
 /**
@@ -79,10 +80,13 @@ export async function descubrirPorFicha<R>(
       continue;
     }
 
-    // Sin ficha no se puede decidir nada y no hay nada que alguien pueda
-    // hacer al respecto, así que no se avisa: sería ruido permanente por un
-    // ticker que ni siquiera se sabe de qué curva es. Se reintenta solo,
-    // por el TTL corto de arriba.
+    // Sin ficha de BYMA, que tarda días en cargar la de una letra recién
+    // emitida, se arma con el resultado y el llamado de la licitación (ver
+    // `fichaDeLicitacion`). Si tampoco está ahí, no es una emisión reciente
+    // del Tesoro y no se sabe ni de qué curva es: se reintenta solo, por el
+    // TTL corto de arriba. Que una emisión nueva no quede afuera lo controla
+    // además el vigilante.
+    ficha ??= await fichaDeLicitacion(symbol, signal);
     if (!ficha) continue;
 
     // Si pertenece a otra curva no es novedad ni problema: simplemente no es

@@ -160,9 +160,33 @@ a cotizar antes de que su ficha esté publicada, y cachear ese vacío un día
 entero la dejaría fuera de la curva hasta el día siguiente aunque la
 publicaran diez minutos después.
 
-Un ticker sin ficha no genera aviso. No se puede saber ni de qué curva es, así
-que no hay nada que nadie pueda hacer con esa información: sería ruido
-permanente. Se reintenta solo.
+**Sin ficha todavía.** BYMA tarda días en publicar la ficha de una letra
+recién emitida, y la letra opera desde el primer día. Mientras falte, la
+ficha se arma con lo que publica la Secretaría de Finanzas
+(`fichaDeLicitacion` en `src/lib/sources/finanzas.ts`):
+
+- el **resultado** de la licitación escribe el ticker junto a la
+  denominación: "… CON VENCIMIENTO 16 DE FEBRERO DE 2027 (S16F7 - nueva)".
+  Si sólo dice "(nueva)", como M30A7 el 11/11/2026, se deduce del ticker
+  (tipo por la primera letra, vencimiento por día, mes y año) siempre que
+  haya una sola candidata;
+- el **llamado** de esa licitación (o la página de la conversión) trae la
+  fecha de emisión de cada instrumento, o la de liquidación.
+
+Se controla que el ticker diga el mismo vencimiento que la denominación y
+que la emisión caiga a los pocos días de la licitación; si algo no cierra,
+no hay ficha. La clasifican las mismas reglas que a una de BYMA, y la TEM de
+una LECAP sale aparte de la licitación con su control contra la TIREA. Con
+las letras del 30/11/2026, esto reproduce dato por dato lo que se había
+cargado a mano. Lo que necesita su norma (el margen y la regla de una
+TAMAR, el tipo de cambio de un dólar linked) sigue avisando como antes.
+
+Un ticker que no tiene ficha y tampoco es una emisión reciente no genera
+aviso: no se sabe ni de qué curva es. Lo que sí se controla es lo
+contrario: el vigilante lee las últimas licitaciones y avisa si una
+emisión nueva que es de alguna curva no está en ella al día hábil
+siguiente a su emisión. Hasta el 30/11/2026 una letra sin ficha quedaba
+afuera en silencio, y así faltaron S16F7, S16L7, D12M7 y M10Y7.
 
 La clasificación vive en `src/lib/universes/tasa-fija-clasificador.ts` y la
 usan tanto el script offline como el descubrimiento en caliente, para que una
@@ -335,11 +359,10 @@ anterior o al lunes siguiente (Decreto 614/2025) y se cargan cuando sale la
 resolución; faltan el 20/11/2027, el 17/06/2028, el 17/06/2029, el
 17/08/2030 y el 12/10/2030.
 
-Una especie nueva entra sola cuando BYMA publica su ficha técnica, que
-suele tardar unos días desde la emisión. Si ya opera antes, se la puede
-cargar a mano en `reference/<curva>.json` con los datos de la norma y la
-TEM o el margen de la licitación: el refresco conserva lo cargado mientras
-la ficha no aparezca.
+Una especie nueva entra sola: con la ficha de BYMA o, mientras falte, con
+el resultado y el llamado de su licitación (ver «Sin ficha todavía»). Lo
+cargado en `reference/<curva>.json`, a mano o por el refresco, se conserva
+mientras la ficha no aparezca.
 
 **Los rezagos de los índices del BCRA cuentan hábiles bancarios**: un día
 sin liquidación no cuenta (`restarDiasHabilesBancarios`). Vale para los

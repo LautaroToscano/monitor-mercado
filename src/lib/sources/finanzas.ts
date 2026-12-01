@@ -1,4 +1,5 @@
 import { memo } from '../cache';
+import type { BymaFicha } from './byma';
 
 /**
  * Resultados de licitación de la Secretaría de Finanzas.
@@ -229,4 +230,268 @@ export async function temDeLicitacion(
   } catch {
     return null;
   }
+}
+
+// ─── Emisiones nuevas: la ficha que BYMA todavía no publicó ──────────────
+
+/**
+ * Una letra recién licitada opera desde el día de emisión, pero BYMA tarda
+ * días en publicar su ficha técnica, y sin ficha el descubrimiento no sabía
+ * de qué curva era: la ignoraba sin avisar. S16F7, S16L7, D12M7 y M10Y7
+ * (emitidas el 30/11/2026) operaron con volumen y no salían en ninguna curva.
+ *
+ * Finanzas publica todo lo que hace falta, en dos páginas:
+ *  - el resultado de la licitación trae el ticker junto a la denominación:
+ *    "LETRA … CON VENCIMIENTO 16 DE FEBRERO DE 2027 (S16F7 - nueva)";
+ *  - el llamado trae la fecha de emisión de cada instrumento.
+ * Con eso se arma una ficha equivalente y la clasifican las mismas reglas
+ * que a una ficha de BYMA. La TEM de una letra de tasa fija sigue saliendo
+ * de `temDeLicitacion`, con su control aritmético.
+ */
+export interface EmisionNueva {
+  /**
+   * Ticker, si el resultado lo escribe. Algunos sólo dicen "(nueva)": M30A7
+   * en la licitación del 11/11/2026. Ver `deducirEmision`.
+   */
+  symbol: string | null;
+  /** Denominación como la escribe la norma, sin el paréntesis del ticker. */
+  denominacion: string;
+  vencimiento: string;
+  /** Fecha de emisión según el llamado. Null si no se pudo establecer. */
+  emision: string | null;
+  /** Día del resultado de la licitación. */
+  licitacion: string;
+}
+
+/** Resultados y llamados que se abren: los de las últimas dos o tres licitaciones. */
+const MAX_PAGINAS_EMISIONES = 6;
+
+/** Letra del mes en los tickers del Tesoro: S16F7 vence el 16 de febrero de 2027. */
+const LETRA_MES = 'EFMAYJLGSOND';
+
+/** "26 de noviembre de 2026" da '2026-11-26'. La primera fecha escrita del texto. */
+export function fechaEscrita(texto: string): string | null {
+  const m = /(\d{1,2})\s+de\s+([a-záéíóúñ]+)\s+de\s+(\d{4})/i.exec(texto);
+  if (!m) return null;
+  const mes = MESES[m[2].toUpperCase()];
+  if (!mes) return null;
+  return `${m[3]}-${String(mes).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+
+function sinCodigo(html: string): string {
+  return html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+}
+
+/** Fecha de publicación de una novedad: la primera fecha escrita del artículo. */
+function fechaDePublicacion(html: string): string | null {
+  const articulo = /<article[\s\S]*?<\/article>/i.exec(html)?.[0] ?? html;
+  return fechaEscrita(sinEtiquetas(sinCodigo(articulo)));
+}
+
+/**
+ * ¿El ticker dice el mismo vencimiento que la denominación? Sólo para los que
+ * siguen el patrón letra-día-mes-año (S16F7, D12M7, M10Y7); los demás (TZX28,
+ * TMVE8) no se pueden comprobar así y pasan. Es un control contra una fila
+ * mal leída: si no cierra, la emisión se descarta.
+ */
+export function tickerCoincideConVencimiento(symbol: string, vencimiento: string): boolean {
+  const m = /^[A-Z](\d{2})([A-Z])(\d)$/.exec(symbol);
+  if (!m) return true;
+  const [anio, mes, dia] = vencimiento.split('-');
+  return m[1] === dia && LETRA_MES[Number(mes) - 1] === m[2] && anio.endsWith(m[3]);
+}
+
+type NuevaEnResultado = Omit<EmisionNueva, 'emision' | 'licitacion'>;
+
+/** Las filas "(TICKER - nueva)" de una página de resultados. */
+export function nuevasEnResultado(html: string): NuevaEnResultado[] {
+  const salida: NuevaEnResultado[] = [];
+  for (const celdas of filas(html)) {
+    const m = /\(\s*(?:([A-Z0-9]{4,6})\s*[-–—]\s*)?nueva\s*\)/i.exec(celdas[0] ?? '');
+    if (!m) continue;
+    const denominacion = celdas[0].slice(0, m.index).replace(/[\s;.,]+$/, '').trim().toUpperCase();
+    const vencimiento = vencimientoDeLaDenominacion(denominacion);
+    const symbol = m[1]?.toUpperCase() ?? null;
+    if (!vencimiento || (symbol && !tickerCoincideConVencimiento(symbol, vencimiento))) continue;
+    if (!salida.some((s) => s.denominacion === denominacion)) salida.push({ symbol, denominacion, vencimiento });
+  }
+  return salida;
+}
+
+/** Para comparar denominaciones: sólo letras y números, sin tildes. */
+function normalizar(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Lo que dice un llamado: qué ofrece como nuevo y con qué fecha de emisión.
+ * Cada instrumento tiene su tabla con "Fecha de emisión" seguida de "Fecha de
+ * vencimiento"; si falta, vale la fecha de liquidación, que es la misma para
+ * todo lo licitado ese día.
+ */
+export function leerLlamado(html: string): {
+  texto: string;
+  emisionPorVencimiento: Map<string, string>;
+  liquidacion: string | null;
+} {
+  const emisionPorVencimiento = new Map<string, string>();
+  let liquidacion: string | null = null;
+  let emision: string | null = null;
+  for (const [rotulo = '', valor = ''] of filas(html)) {
+    if (/^fecha de emisi[oó]n$/i.test(rotulo)) emision = fechaEscrita(valor);
+    else if (/^fecha de vencimiento$/i.test(rotulo)) {
+      const vencimiento = fechaEscrita(valor);
+      if (emision && vencimiento) emisionPorVencimiento.set(vencimiento, emision);
+      emision = null;
+    } else if (/^fecha de liquidaci[oó]n$/i.test(rotulo)) liquidacion ??= fechaEscrita(valor);
+  }
+  const texto = sinEtiquetas(sinCodigo(html));
+  liquidacion ??= fechaEscrita(/liquidaci[oó]n de todas las ofertas[^.]*/i.exec(texto)?.[0] ?? '');
+  return { texto: normalizar(texto), emisionPorVencimiento, liquidacion };
+}
+
+/** Días corridos entre dos fechas ISO. */
+function diasEntre(desde: string, hasta: string): number {
+  return Math.round((Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`)) / 86_400_000);
+}
+
+/**
+ * Cruza resultados con llamados. Separado de la red para poder probarlo con
+ * páginas guardadas: recibe el HTML de los resultados y de los llamados, los
+ * dos del más nuevo al más viejo.
+ */
+export function cruzarEmisiones(paginasResultado: readonly string[], paginasLlamado: readonly string[]): EmisionNueva[] {
+  const llamados = paginasLlamado
+    .filter(Boolean)
+    .map((html) => ({ fecha: fechaDePublicacion(html), ...leerLlamado(html) }));
+
+  const salida: EmisionNueva[] = [];
+  for (const html of paginasResultado) {
+    const licitacion = html ? fechaDePublicacion(html) : null;
+    if (!licitacion) continue;
+    for (const nueva of nuevasEnResultado(html)) {
+      if (salida.some((s) => s.denominacion === nueva.denominacion)) continue;
+      // El llamado de esa licitación: publicado antes del resultado y que
+      // ofrezca este mismo instrumento como nuevo. Vienen del más nuevo al
+      // más viejo, así que el primero que calza es el suyo.
+      const llamado = llamados.find(
+        (l) => l.fecha !== null && l.fecha <= licitacion && l.texto.includes(`${normalizar(nueva.denominacion)}NUEVA`),
+      );
+      let emision = llamado ? (llamado.emisionPorVencimiento.get(nueva.vencimiento) ?? llamado.liquidacion) : null;
+      // Una licitación liquida a los pocos días. Fuera de eso es una lectura
+      // equivocada, y se prefiere no tener la fecha.
+      if (emision !== null) {
+        const dias = diasEntre(licitacion, emision);
+        if (dias < 0 || dias > 10) emision = null;
+      }
+      salida.push({ ...nueva, emision, licitacion });
+    }
+  }
+  return salida;
+}
+
+async function buscarEmisionesNuevas(): Promise<EmisionNueva[]> {
+  const slugs: string[] = [];
+  for (let pagina = 0; pagina < MAX_PAGINAS; pagina += 1) {
+    const url = pagina === 0 ? LISTADO : `${LISTADO}?page=${pagina}`;
+    for (const m of (await traerHtml(url)).matchAll(/href="(\/noticias\/[^"?#]+)"/g)) {
+      if (!slugs.includes(m[1])) slugs.push(m[1]);
+    }
+  }
+  // Las conversiones también emiten letras nuevas (D29E7 salió así); las
+  // segundas vueltas no.
+  const resultados = slugs
+    .filter((s) => s.includes('/resultado-de-la-licitacion') && !s.includes('segunda-vuelta'))
+    .slice(0, MAX_PAGINAS_EMISIONES);
+  // El llamado de una conversión se llama "conversion-de-…" y trae las fechas
+  // en la misma tabla.
+  const llamados = slugs
+    .filter((s) => s.includes('/llamado') || s.startsWith('/noticias/conversion-de-'))
+    .slice(0, MAX_PAGINAS_EMISIONES);
+  const traer = (s: string) => traerHtml(`${BASE}${s}`).catch(() => '');
+  const [r, l] = await Promise.all([Promise.all(resultados.map(traer)), Promise.all(llamados.map(traer))]);
+  return cruzarEmisiones(r, l);
+}
+
+/**
+ * Las emisiones nuevas de las últimas licitaciones, con ticker y fechas.
+ * Nunca lanza: si el sitio no responde o cambió de forma, devuelve vacío.
+ */
+export async function emisionesNuevasRecientes(): Promise<EmisionNueva[]> {
+  try {
+    return await memo('emisiones-nuevas', TTL_NO_HALLADO_MS, buscarEmisionesNuevas);
+  } catch {
+    return [];
+  }
+}
+
+/** Qué dice de la denominación la primera letra del ticker. */
+const FAMILIA: Record<string, RegExp> = {
+  S: /CAPITALIZABLE EN PESOS/,
+  T: /CAPITALIZABLE EN PESOS/,
+  X: /\bCER\b/,
+  D: /D[OÓ]LAR/,
+  M: /TAMAR/,
+};
+
+/**
+ * La emisión de un ticker: la que lo nombra, o si el resultado no escribió
+ * el ticker, la única emisión nueva sin ticker con el vencimiento y el tipo
+ * que dice el ticker (M30A7: TAMAR al 30/04/2027). Si hay más de una, no se
+ * elige.
+ */
+export function deducirEmision(symbol: string, lista: readonly EmisionNueva[]): EmisionNueva | null {
+  const exacta = lista.find((e) => e.symbol === symbol);
+  if (exacta) return exacta;
+  const m = /^([A-Z])(\d{2})([A-Z])(\d)$/.exec(symbol);
+  const familia = m && FAMILIA[m[1]];
+  if (!familia) return null;
+  const posibles = lista.filter(
+    (e) => e.symbol === null && familia.test(e.denominacion) && tickerCoincideConVencimiento(symbol, e.vencimiento),
+  );
+  return posibles.length === 1 ? { ...posibles[0], symbol } : null;
+}
+
+/** Una ficha equivalente a la de BYMA, con lo que se sabe de una emisión nueva. */
+export function fichaDeEmision(e: EmisionNueva): BymaFicha | null {
+  if (!e.emision || !e.symbol) return null;
+  return {
+    symbol: e.symbol,
+    denominacion: e.denominacion,
+    moneda: /D[OÓ]LAR/.test(e.denominacion) ? 'Dólares' : 'Pesos',
+    fechaEmision: e.emision,
+    fechaVencimiento: e.vencimiento,
+    formaAmortizacion: '',
+    interes: '',
+    codigoIsin: '',
+    emisor: `Gobierno Nacional (resultado de licitación del ${e.licitacion}, Secretaría de Finanzas)`,
+  };
+}
+
+/**
+ * La ficha de una especie que BYMA todavía no cargó, armada con lo que
+ * publica Finanzas. Null si no es una emisión nueva reciente o si no se pudo
+ * establecer su fecha de emisión.
+ *
+ * Trae sólo lo que las reglas de clasificación necesitan: denominación,
+ * moneda, emisor y fechas. Sin ISIN, y sin tasa: la TEM la busca aparte
+ * `temDeLicitacion`, que la comprueba contra la TIREA.
+ */
+export async function fichaDeLicitacion(symbol: string, signal?: AbortSignal): Promise<BymaFicha | null> {
+  const espera = emisionesNuevasRecientes();
+  const lista = signal
+    ? await Promise.race([
+        espera,
+        new Promise<EmisionNueva[]>((resolve) => {
+          if (signal.aborted) resolve([]);
+          signal.addEventListener('abort', () => resolve([]), { once: true });
+        }),
+      ])
+    : await espera;
+  const e = deducirEmision(symbol, lista);
+  return e ? fichaDeEmision(e) : null;
 }

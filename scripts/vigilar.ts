@@ -56,6 +56,11 @@ import {
   minimoDePuntos,
 } from '../src/lib/ajuste';
 import type { UniverseResponse } from '../src/lib/types';
+import { deducirEmision, emisionesNuevasRecientes, fichaDeEmision } from '../src/lib/sources/finanzas';
+import { clasificar as clasificarTasaFija } from '../src/lib/universes/tasa-fija-clasificador';
+import { clasificarCer } from '../src/lib/universes/tasa-cer-clasificador';
+import { clasificarDolarLinked } from '../src/lib/universes/dolar-linked-clasificador';
+import { clasificarTamar } from '../src/lib/universes/tamar-clasificador';
 
 const BASE =
   process.argv.find((a) => a.startsWith('--base='))?.split('=')[1] ??
@@ -131,7 +136,12 @@ const horaPlaza = Number(
   new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIMEZONE, hour: '2-digit', hour12: false }).format(ahora),
 );
 
+/** Los papeles de todas las curvas, para `licitaciones()`. */
+const enCurvas = new Set<string>();
+let curvasCompletas = true;
+
 function revisarCurva(u: UniverseResponse): string {
+  for (const i of u.instruments) enCurvas.add(i.ticker);
   const n = u.instruments.length;
   if (n < MINIMO_PAPELES) throw new Error(`sólo ${n} papeles`);
   // Un papel suelto sin precio o sin rendimiento no rompe la pantalla: sale
@@ -216,6 +226,39 @@ async function calendario() {
   }
 }
 
+/**
+ * Que cada emisión nueva del Tesoro esté en su curva desde el día hábil
+ * siguiente a su emisión, sin que nadie tenga que mirar las licitaciones.
+ *
+ * Las letras nuevas entran solas (por la ficha de BYMA o, mientras falte,
+ * por lo que publica Finanzas), pero el 30/11/2026 cuatro quedaron afuera
+ * sin un solo aviso: el descubrimiento ignoraba en silencio lo que no tenía
+ * ficha. Esto mira desde el otro lado: lee los resultados de las últimas
+ * licitaciones y busca cada emisión nueva en las curvas publicadas. Las que
+ * no son de ninguna curva (un bono con cupón, uno en dólares) se descartan
+ * con las mismas reglas de clasificación. Una vez por hora, como el
+ * calendario; si Finanzas no responde, no cuenta.
+ */
+async function licitaciones() {
+  if (ahora.getUTCMinutes() >= 10 && !process.argv.includes('--licitaciones')) return;
+  if (!curvasCompletas || enCurvas.size === 0) return;
+  const reglas = [clasificarTasaFija, clasificarCer, clasificarDolarLinked, clasificarTamar];
+  for (const e of await emisionesNuevasRecientes()) {
+    if (!e.emision || e.emision >= hoy) continue;
+    const ficha = fichaDeEmision({ ...e, symbol: e.symbol ?? 'SIN-TICKER' });
+    if (!ficha || !reglas.some((clasificar) => clasificar(ficha).esMiembro)) continue;
+    const esta = e.symbol
+      ? enCurvas.has(e.symbol)
+      : [...enCurvas].some((ticker) => deducirEmision(ticker, [e]) !== null);
+    if (esta) continue;
+    const nombre = e.symbol ?? e.denominacion;
+    if (e.symbol && [...mantenimiento].some((m) => m.includes(e.symbol!))) continue;
+    mantenimiento.add(
+      `licitaciones: ${nombre} se emitió el ${e.emision} (licitación del ${e.licitacion}) y no está en ninguna curva.`,
+    );
+  }
+}
+
 async function main() {
   console.log(`Vigilando ${BASE} · ${ahora.toISOString()} · ${enRueda ? 'en rueda' : 'mercado cerrado'} · última rueda ${ultima}`);
 
@@ -228,6 +271,7 @@ async function main() {
 
   for (const { slug, label } of universes) {
     await control(`curva ${slug}`, async () => revisarCurva(await json<UniverseResponse>(`/api/universe/${slug}`)));
+    if (fallas.some((f) => f.startsWith(`curva ${slug}:`))) curvasCompletas = false;
     await control(`página ${slug}`, async () => {
       const res = await pedir(`/${slug}`);
       if (!res.ok) throw new Error(`respondió ${res.status}`);
@@ -288,6 +332,7 @@ async function main() {
     .catch(() => undefined);
   feriados();
   await calendario();
+  await licitaciones();
 
   const informe = [
     fallas.length ? `## ✗ ${fallas.length} control(es) fallaron` : '## ✓ Todo en orden',

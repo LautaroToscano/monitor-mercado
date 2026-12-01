@@ -19,6 +19,7 @@ import { isBusinessDay, marketToday, toIsoDate } from '../src/lib/conventions';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { fetchFicha, fetchQuotes, type BymaFicha, type BymaPanel } from '../src/lib/sources/byma';
+import { fichaDeLicitacion } from '../src/lib/sources/finanzas';
 import type { ReglasDeDescubrimiento } from '../src/lib/universes/descubrimiento';
 import type { InstrumentReference, ZeroCouponReference } from '../src/lib/types';
 import * as fija from '../src/lib/universes/tasa-fija-spec';
@@ -167,8 +168,11 @@ async function refrescar(spec: Spec<InstrumentReference>) {
   const unresolved: string[] = [];
 
   for (const symbol of candidatos) {
-    const f = await ficha(symbol);
     const anterior = anteriores.get(symbol);
+    // Sin ficha de BYMA, una emisión reciente se arma con lo que publica
+    // Finanzas (ver `fichaDeLicitacion`). Si ya estaba en la referencia se
+    // conserva lo que había: puede ser una carga a mano.
+    const f = (await ficha(symbol)) ?? (anterior ? null : await fichaDeLicitacion(symbol));
     if (!f) {
       if (anterior) {
         console.warn(`  ${symbol}: sin ficha; se conserva la referencia anterior`);
