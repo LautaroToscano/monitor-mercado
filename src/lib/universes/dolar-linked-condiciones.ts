@@ -68,6 +68,28 @@ const VIGENTES: Readonly<Record<string, CondicionesDolarLinked>> = {
     habilesTcInicial: 1,
     reglaPago: PAGO,
   },
+  /**
+   * Salió por conversión (art. 2), suscripta con títulos elegibles: no tiene
+   * tipo de cambio de suscripción, así que no hay tipo de cambio inicial.
+   */
+  D29E7: {
+    norma: 'Resolución Conjunta 66/2026, art. 1',
+    fuente: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/350567/20261119',
+    licitacion: null,
+    emision: '2026-11-20',
+    habilesFijacionPago: 3,
+    habilesTcInicial: 1,
+    reglaPago: PAGO,
+  },
+  D12M7: {
+    norma: 'Resolución Conjunta 69/2026, art. 2',
+    fuente: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/350909/20261127',
+    licitacion: '2026-11-26',
+    emision: '2026-11-30',
+    habilesFijacionPago: 3,
+    habilesTcInicial: 1,
+    reglaPago: PAGO,
+  },
   D31M7: {
     norma: 'Resolución Conjunta 28/2026, art. 3',
     fuente: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/342495/20260528',
