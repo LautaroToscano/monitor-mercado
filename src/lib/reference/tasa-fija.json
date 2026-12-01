@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-11-02T21:30:23.870Z",
+  "generatedAt": "2026-12-01T01:02:49.139Z",
   "source": "BYMA ficha técnica (bnown/fichatecnica/especies/general)",
   "instruments": [
     {
-      "symbol": "S13N6",
-      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 13 DE NOVIEMBRE DE 2026",
-      "isin": "AR0087656622",
-      "issueDate": "2026-06-30",
-      "maturityDate": "2026-11-13",
-      "issueTem": 0.021,
-      "temSource": "manual"
+      "symbol": "S16F7",
+      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE FEBRERO DE 2027",
+      "isin": null,
+      "issueDate": "2026-11-30",
+      "maturityDate": "2027-02-16",
+      "issueTem": 0.022,
+      "temSource": "licitacion"
     },
     {
-      "symbol": "S29E7",
-      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027",
-      "isin": "AR0048313164",
-      "issueDate": "2026-08-31",
-      "maturityDate": "2027-01-29",
-      "issueTem": 0.0225,
+      "symbol": "S16L7",
+      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027",
+      "isin": null,
+      "issueDate": "2026-11-30",
+      "maturityDate": "2027-07-16",
+      "issueTem": 0.025,
       "temSource": "licitacion"
     },
     {
@@ -30,13 +30,13 @@
       "temSource": "byma-ficha"
     },
     {
-      "symbol": "S30N6",
-      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026",
-      "isin": "AR0451031345",
-      "issueDate": "2025-12-15",
-      "maturityDate": "2026-11-30",
-      "issueTem": 0.023,
-      "temSource": "byma-ficha"
+      "symbol": "S29E7",
+      "name": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027",
+      "isin": "AR0048313164",
+      "issueDate": "2026-08-31",
+      "maturityDate": "2027-01-29",
+      "issueTem": 0.0225,
+      "temSource": "licitacion"
     },
     {
       "symbol": "T15E7",
@@ -76,6 +76,11 @@
     }
   ],
   "nonMembers": [
+    {
+      "symbol": "M30A7",
+      "name": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE ABRIL DE 2027",
+      "reason": "tasa variable TAMAR"
+    },
     {
       "symbol": "SFD34",
       "name": "TÍTULOS DE DEUDA PUBLICA ¿ VENCIMIENTO 2034",
@@ -140,11 +145,6 @@
       "symbol": "TVY0",
       "name": "\"VALOR NEGOCIABLE VINCULADO AL PBI\" EN DOLARES ESTADOUNIDENSES SERIE 2 REGISDOS POR LA LEY DE NUEVA YORK",
       "reason": "moneda Dólares"
-    },
-    {
-      "symbol": "TX26",
-      "name": "BONOS DEL TESORO NACIONAL EN PESOS CON AJUSTE POR CER 2% VTO. 2026",
-      "reason": "ajustable por CER"
     },
     {
       "symbol": "TX28",
@@ -262,5 +262,7 @@
       "reason": "ajustable por CER"
     }
   ],
-  "unresolved": []
+  "unresolved": [
+    "M10Y7"
+  ]
 }

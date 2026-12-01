@@ -328,10 +328,18 @@ lo que sabe el proyecto y, si difieren, lo anota como mantenimiento.
 
 La lista base de `conventions.ts` cubre los años cerrados (cruzando BYMA y
 el BCRA) y los que vienen con la Ley 27.399, más el Jueves Santo y el
-31/12. BYMA publica sólo el año en curso, así que lo de años futuros sigue
-siendo a mano: los trasladables que caen sábado o domingo pueden pasar al
-viernes anterior o al lunes siguiente (Decreto 614/2025); faltan el
-20/11/2027 y el 17/06/2028.
+31/12, hasta 2030 (lo que piden los duales CER / TAMAR más largos). BYMA
+publica sólo el año en curso, así que lo de años futuros sigue siendo a
+mano: los trasladables que caen sábado o domingo pueden pasar al viernes
+anterior o al lunes siguiente (Decreto 614/2025) y se cargan cuando sale la
+resolución; faltan el 20/11/2027, el 17/06/2028, el 17/06/2029, el
+17/08/2030 y el 12/10/2030.
+
+Una especie nueva entra sola cuando BYMA publica su ficha técnica, que
+suele tardar unos días desde la emisión. Si ya opera antes, se la puede
+cargar a mano en `reference/<curva>.json` con los datos de la norma y la
+TEM o el margen de la licitación: el refresco conserva lo cargado mientras
+la ficha no aparezca.
 
 **Los rezagos de los índices del BCRA cuentan hábiles bancarios**: un día
 sin liquidación no cuenta (`restarDiasHabilesBancarios`). Vale para los
