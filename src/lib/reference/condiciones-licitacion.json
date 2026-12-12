@@ -1,4 +1,14 @@
 {
   "tamar": {},
-  "dolarLinked": {}
+  "dolarLinked": {
+    "D30N7": {
+      "norma": "Llamado a licitación de la Secretaría de Finanzas del 09/12/2026 (condiciones del instrumento)",
+      "fuente": "https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18",
+      "licitacion": "2026-12-11",
+      "emision": "2026-12-15",
+      "habilesFijacionPago": 3,
+      "habilesTcInicial": 1,
+      "reglaPago": "A3500 del tercer día hábil previo a la fecha de pago"
+    }
+  }
 }
